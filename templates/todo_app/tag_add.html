@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Add Tag - Todo List{% endblock %}
+
+{% block content %}
+  <h1>Add New Tag</h1>
+
+  <div class="nav-buttons">
+    <a href="{% url 'todo_app:tag-list' %}" class="btn btn-secondary">← Back to Tags</a>
+  </div>
+
+  <div class="task-form-container">
+    <form method="post" class="task-form">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="name"><strong>Tag Name:</strong></label>
+        <input type="text" id="name" name="name" class="form-control" placeholder="Enter tag name..." required>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success">Add Tag
+        </button>
+        <a href="{% url 'todo_app:tag-list' %}" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

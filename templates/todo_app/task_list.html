@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Tasks - Todo List{% endblock %}
+
+{% block content %}
+  <h1>Todo List</h1>
+
+  <div class="task-container">
+    <a href="#" class="btn btn-primary">Add New Task</a>
+  </div>
+
+  <div>
+    {% for task in task_list %}
+      <div class="task-item {% if task.is_done %}completed{% endif %}">
+        <h3 class="task-title {% if task.is_done %}completed{% endif %}">{{ task.content }}</h3>
+
+        <p>
+          <strong>Created:</strong> {{ task.created_at|date:"d.m.Y H:i" }}
+        </p>
+
+        {% if task.deadline %}
+          <p>
+            <strong>Deadline:</strong> {{ task.deadline|date:"d.m.Y H:i" }}
+          </p>
+        {% endif %}
+
+        <p>
+          <strong>Status:</strong>
+          {% if task.is_done %}
+            <span class="status-done">Done</span>
+          {% else %}
+            <span class="status-pending">Not Done</span>
+          {% endif %}
+        </p>
+
+        {% if task.tags.all %}
+          <p>
+            <strong>Tags:</strong>
+            {% for tag in task.tags.all %}
+              <span class="tag">{{ tag.name }}</span>
+            {% endfor %}
+          </p>
+        {% endif %}
+
+        <div class="task-actions">
+          <a href="#" class="btn btn-success">Update</a>
+          <a href="#" class="btn btn-danger">Delete</a>
+
+          <form method="post" action="{% url 'todo_app:toggle_task_status' task.pk %}">
+            {% csrf_token %}
+            {% if task.is_done %}
+              <button type="submit" class="btn btn-warning">Undo</button>
+            {% else %}
+              <button type="submit" class="btn btn-info">Complete</button>
+            {% endif %}
+          </form>
+        </div>
+      </div>
+    {% empty %}
+      <p>No tasks yet.
+        <a href="#">Add your first task!</a>
+      </p>
+    {% endfor %}
+  </div>
+{% endblock %}
