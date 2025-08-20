@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Tags - Todo List{% endblock %}
+
+{% block content %}
+  <h1>Tags</h1>
+
+  <div class="nav-buttons">
+    <a href="{% url 'todo_app:tag-add' %}" class="btn btn-add">Add New Tag</a>
+    <a href="{% url 'todo_app:index' %}" class="btn btn-secondary">← Back to Tasks</a>
+  </div>
+
+  {% if tag_list %}
+    {% for tag in tag_list %}
+      <div class="task-item">
+        <div class="task-content">
+          <h3 class="task-title">{{ tag.name }}</h3>
+          <p>
+            <strong>Used in:</strong> {{ tag.tasks.count }}
+            task{{ tag.tasks.count|pluralize }}
+          </p>
+
+          <div class="task-actions">
+            <a href="{% url 'todo_app:tag-update' tag.pk %}" class="btn btn-success">Update</a>
+            <a href="{% url 'todo_app:tag-delete' tag.pk %}" class="btn btn-danger">Delete</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No tags yet.
+      <a href="{% url 'todo_app:tag-add' %}">Add your first tag!</a>
+    </p>
+  {% endif %}
+{% endblock %}
